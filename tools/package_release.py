@@ -6,7 +6,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 output = ROOT / "release"
 output.mkdir(exist_ok=True)
 parser = argparse.ArgumentParser(description=__doc__)

@@ -6,7 +6,7 @@
 
 **Control local, mapa LiDAR, mantenimiento y voces para aspiradoras robot desde tu PC.** Busca el robot en tu red Wi-Fi, visualiza el mapa en vivo, maneja el robot con el D-Pad o teclas `W A S D` y personaliza sus avisos de voz sin nube ni cuentas externas.
 
-La versión **0.3.0** estrena una interfaz minimalista rediseñada (tema oscuro Grafito y tema claro Perla), navegación simplificada a 4 secciones con íconos, cabecera unificada en píldoras y panel de control con 3 pestañas (*Limpieza · Base · Manual*). Consulta [los detalles de control y su validación](docs/LOCAL_SERVICES.md).
+La versión **0.4.0** suma actualizaciones automáticas con verificación SHA-256 desde GitHub Releases, sobre la interfaz minimalista rediseñada (tema oscuro Grafito y tema claro Perla), navegación simplificada a 4 secciones con íconos, cabecera unificada en píldoras y panel de control con 3 pestañas (*Limpieza · Base · Manual*). Consulta [los detalles de control y su validación](docs/LOCAL_SERVICES.md).
 
 Proyecto independiente de la comunidad; no está afiliado a ningún fabricante ni a Tuya. Distribución lista para Windows 10/11 de 64 bits (`RoboControl.exe`). El código también puede ejecutarse con Python en Linux y macOS.
 

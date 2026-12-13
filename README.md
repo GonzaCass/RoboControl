@@ -8,7 +8,7 @@
 
 Discover your robot vacuum on your local Wi-Fi network, view its live 2D LiDAR map, start cleaning or drive it manually with the on-screen D-Pad or `W A S D` keys, track consumable wear, and customize spoken voice prompts with automatic immutable backups.
 
-Version **0.3.0** introduces a minimalist Graphite Dark / Pearl Light interface, simplified 4-section icon navigation, a compact single-row status header, and a 3-tab control panel (*Cleaning · Base · Manual*). See [local services & control validation details](docs/LOCAL_SERVICES.md).
+Version **0.4.0** adds automatic update checking and one-click SHA-256 verified self-updating via GitHub Releases, on top of the minimalist Graphite Dark / Pearl Light interface, simplified 4-section icon navigation, compact single-row status header, and 3-tab control panel (*Cleaning · Base · Manual*). See [local services & control validation details](docs/LOCAL_SERVICES.md).
 
 Independent community project; not affiliated with any vacuum manufacturer or Tuya. Prebuilt for Windows 10/11 (64-bit) as `RoboControl.exe`. Also runs from Python on Linux and macOS.
 

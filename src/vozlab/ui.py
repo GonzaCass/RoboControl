@@ -43,6 +43,14 @@ from .remote import ConnectionOptions, SSHRemote, TrustRequired
 from .service import Library
 from .storage import Store, atomic_bytes
 from .theme import stylesheet, set_palette
+from .updater import (
+    APP_VERSION,
+    UpdateInfo,
+    can_self_update,
+    check_for_updates,
+    download_and_stage_update,
+    launch_windows_updater,
+)
 
 
 def _extract_waveform(data: bytes | None, bars: int = 56) -> tuple[list[float], str]:
@@ -1149,6 +1157,8 @@ class MainWindow(QMainWindow):
         self.polling = False
         self.robot_state = None
         self.shutting_down = False
+        self.available_update: UpdateInfo | None = None
+        self._checking_updates = False
         if self.theme not in ("dark", "light"):
             self.theme = "dark"
         self.setWindowTitle("RoboControl · Gestión y Mapa para Aspiradoras Robot")
@@ -1170,6 +1180,8 @@ class MainWindow(QMainWindow):
         self.state_timer.start()
         if not demo:
             self.restore_connection()
+            if self.store.preference("auto_update", True):
+                QTimer.singleShot(2500, lambda: self.check_updates(silent=True))
         self.player.positionChanged.connect(self.update_player)
         self.player.durationChanged.connect(lambda value: self.seek.setMaximum(value))
         self.player.errorOccurred.connect(lambda *args: self.status.setText("No se pudo reproducir el audio. Revisa el dispositivo de salida de Windows."))
@@ -1247,7 +1259,7 @@ class MainWindow(QMainWindow):
         help_btn = button("Guía rápida", self.show_help, "Nav")
         help_btn.setIcon(vector_icon("help", "#9CA3AF"))
         side.addWidget(help_btn)
-        side.addWidget(label("v0.3 · RoboControl", "SideNote"))
+        side.addWidget(label(f"v{APP_VERSION} · RoboControl", "SideNote"))
         outer.addWidget(sidebar)
 
         # Main Workspace
@@ -1268,6 +1280,9 @@ class MainWindow(QMainWindow):
         self.quick_map_button = button("Ir al Mapa", lambda: self.show_page(3), "Accent")
         self.quick_map_button.setIcon(vector_icon("map", "#34D399"))
         self.quick_map_button.hide()
+        self.update_badge_button = button("Actualizar", self.install_or_open_update, "Primary")
+        self.update_badge_button.hide()
+        heading.addWidget(self.update_badge_button)
         self.connection_badge = label("Sin conexión", "Badge")
         heading.addWidget(self.connection_badge)
         self.theme_button = button("Tema claro" if self.theme == "dark" else "Tema oscuro", self.toggle_theme)
@@ -1681,6 +1696,29 @@ class MainWindow(QMainWindow):
         tools_row.addWidget(diag_card, 1)
 
         layout.addLayout(tools_row)
+
+        # Card 3: Actualizaciones automáticas
+        upd_card, upd_col = card(padding=18)
+        upd_col.setSpacing(8)
+        upd_col.addWidget(label("Actualizaciones", "Eyebrow"))
+        upd_col.addWidget(label(f"RoboControl v{APP_VERSION}", "CardTitle"))
+        self.update_status_label = label("Comprueba automáticamente si hay una versión más reciente en GitHub Releases.", "Muted", True)
+        upd_col.addWidget(self.update_status_label)
+        self.auto_update_check = StudioCheckBox("Buscar actualizaciones automáticamente al abrir")
+        self.auto_update_check.setChecked(bool(self.store.preference("auto_update", True)))
+        self.auto_update_check.toggled.connect(lambda checked: self.store.set_preference("auto_update", bool(checked)))
+        upd_col.addWidget(self.auto_update_check)
+        u_btns = QHBoxLayout()
+        u_btns.setSpacing(8)
+        self.check_updates_button = button("Buscar actualizaciones", lambda: self.check_updates(silent=False))
+        self.install_update_button = button("Instalar actualización", self.install_or_open_update, "Primary")
+        self.install_update_button.hide()
+        u_btns.addWidget(self.check_updates_button)
+        u_btns.addWidget(self.install_update_button)
+        u_btns.addStretch()
+        upd_col.addLayout(u_btns)
+        layout.addWidget(upd_card)
+
         layout.addStretch()
         return page
 
@@ -3177,6 +3215,95 @@ class MainWindow(QMainWindow):
         layout.addWidget(buttons)
         if dialog.exec() == QDialog.DialogCode.Accepted and listing.currentItem():
             self.select_candidate(listing.currentItem().data(Qt.ItemDataRole.UserRole))
+
+    def check_updates(self, *, silent: bool = False):
+        if self.shutting_down or self._checking_updates:
+            return
+        self._checking_updates = True
+        if not silent:
+            self.check_updates_button.setEnabled(False)
+            self.update_status_label.setText("Consultando GitHub Releases…")
+        job = Job(lambda progress: check_for_updates())
+        self.jobs.append(job)
+
+        def success(info: UpdateInfo):
+            self.available_update = info if info.is_newer else None
+            if info.is_newer:
+                self.update_badge_button.setText(f"Actualizar a v{info.latest_version}")
+                self.update_badge_button.show()
+                self.install_update_button.setText(f"Instalar v{info.latest_version}")
+                self.install_update_button.show()
+                self.update_status_label.setText(
+                    f"Nueva versión disponible: v{info.latest_version} (actual: v{info.current_version})."
+                )
+                if not silent:
+                    self.status.setText(f"Nueva versión v{info.latest_version} disponible.")
+            else:
+                self.update_badge_button.hide()
+                self.install_update_button.hide()
+                self.update_status_label.setText(f"RoboControl está actualizado (v{info.current_version}).")
+                if not silent:
+                    self.status.setText(f"Ya tienes la última versión (v{info.current_version}).")
+
+        def failure(exc):
+            if not silent:
+                self.update_status_label.setText("No se pudo comprobar si hay actualizaciones.")
+                self.status.setText("Error al buscar actualizaciones: " + str(exc))
+
+        def finished():
+            self._checking_updates = False
+            self.check_updates_button.setEnabled(True)
+            if job in self.jobs:
+                self.jobs.remove(job)
+
+        job.success.connect(success)
+        job.failure.connect(failure)
+        job.finished.connect(finished)
+        job.finished.connect(job.deleteLater)
+        job.start()
+
+    def install_or_open_update(self):
+        info = self.available_update
+        if not info or self.busy:
+            return
+        notes_preview = (info.notes[:280] + "…") if len(info.notes) > 280 else info.notes
+        can_auto = can_self_update() and bool(info.asset_url)
+        prompt = (
+            f"Hay una nueva versión de RoboControl: v{info.latest_version} (actual: v{info.current_version}).\n\n"
+            + (notes_preview + "\n\n" if notes_preview else "")
+            + (
+                "¿Descargar, verificar SHA-256 e instalar automáticamente ahora? Tus voicepacks y backups se conservan."
+                if can_auto
+                else "¿Abrir la página de descargas de GitHub para obtener la nueva versión?"
+            )
+        )
+        answer = QMessageBox.question(
+            self,
+            f"Actualizar a v{info.latest_version}",
+            prompt,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Yes,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        if not can_auto:
+            QDesktopServices.openUrl(QUrl(info.release_url))
+            return
+
+        def apply_update(source_dir: Path):
+            launch_windows_updater(source_dir)
+            self.shutting_down = True
+            if self.library:
+                self.library.close()
+            self.state_timer.stop()
+            self.player.stop()
+            QApplication.instance().quit()
+
+        self.run_job(
+            f"Descargando RoboControl v{info.latest_version}…",
+            lambda progress: download_and_stage_update(info, progress=progress),
+            apply_update,
+        )
 
     def show_help(self):
         QMessageBox.information(
