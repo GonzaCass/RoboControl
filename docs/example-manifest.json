@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "vozlab-voice-pack",
+  "name": "Ejemplo sin audios",
+  "compatible_models": ["gadnic-ac701"],
+  "files": [
+    {
+      "target": "充电中.wav",
+      "file": "audio/0000.wav",
+      "label": "Cargando batería",
+      "sha256": "REEMPLAZAR_POR_EL_SHA256_DEL_WAV"
+    }
+  ]
+}

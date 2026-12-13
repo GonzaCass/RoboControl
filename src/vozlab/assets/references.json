@@ -1,0 +1,342 @@
+{
+  "reference_firmware": "2.6.117",
+  "notice": "Referencias orientativas de AC701; verifica escuchando. Pueden variar por firmware. No son transcripciones automáticas del equipo conectado.",
+  "sounds": {
+    "WIFI模组异常.wav": {
+      "label": "Error de Wi-Fi",
+      "event": "wifi_error"
+    },
+    "停止回充.wav": {
+      "label": "Regreso a la base cancelado",
+      "event": "cancel_dock"
+    },
+    "充电中.wav": {
+      "label": "Cargando batería",
+      "event": "charging"
+    },
+    "充电中请取下拖布板.wav": {
+      "label": "Retirar mopa durante la carga",
+      "event": "remove_mop_when_charging"
+    },
+    "充电完成继续清扫.wav": {
+      "label": "Carga completa; reanudar limpieza",
+      "event": "charged_resume"
+    },
+    "关机.wav": {
+      "label": "Apagando",
+      "event": "shutdown"
+    },
+    "前方红外被遮挡.wav": {
+      "label": "Sensor frontal bloqueado",
+      "event": "front_sensor_blocked"
+    },
+    "升级中.wav": {
+      "label": "Actualización incompleta",
+      "event": "update_incomplete"
+    },
+    "升级成功系统重启.wav": {
+      "label": "Actualización completada; reinicio",
+      "event": "updated_restart"
+    },
+    "启动时倾斜.wav": {
+      "label": "Superficie inclinada",
+      "event": "tilted"
+    },
+    "吸力一档.wav": {
+      "label": "Potencia: ecológico",
+      "event": "suction_eco"
+    },
+    "吸力三档.wav": {
+      "label": "Potencia: turbo",
+      "event": "suction_turbo"
+    },
+    "吸力二档.wav": {
+      "label": "Potencia: estándar",
+      "event": "suction_standard"
+    },
+    "吸力四档.wav": {
+      "label": "Potencia: máximo",
+      "event": "suction_max"
+    },
+    "吸尘风机异常，请尝试重置系统.wav": {
+      "label": "Error del ventilador",
+      "event": "vacuum_fan_error"
+    },
+    "回充失败.wav": {
+      "label": "No se pudo volver a la base",
+      "event": "dock_failed"
+    },
+    "固件升级失败.wav": {
+      "label": "Falló la actualización",
+      "event": "update_failed"
+    },
+    "定时时间到.wav": {
+      "label": "Iniciar limpieza programada",
+      "event": "scheduled_cleaning"
+    },
+    "尘盒取出.wav": {
+      "label": "Depósito de polvo y agua retirado",
+      "event": "dustbin_water_tank_removed"
+    },
+    "尘盒未装载.wav": {
+      "label": "Falta el depósito de polvo y agua",
+      "event": "dustbin_water_tank_missing"
+    },
+    "尘盒装回.wav": {
+      "label": "Depósito instalado",
+      "event": "dustbin_water_tank_installed"
+    },
+    "尘袋已满，请更换尘袋.wav": {
+      "label": "Bolsa de polvo llena",
+      "event": "dustbag_full"
+    },
+    "建图完成.wav": {
+      "label": "Mapeo terminado",
+      "event": "mapping_complete"
+    },
+    "开始划区清扫.wav": {
+      "label": "Limpieza por zonas",
+      "event": "zone_clean"
+    },
+    "开始升级.wav": {
+      "label": "Actualizando",
+      "event": "updating"
+    },
+    "开始单拖.wav": {
+      "label": "Iniciar trapeado",
+      "event": "mop_clean"
+    },
+    "开始回充.wav": {
+      "label": "Regresar a la base",
+      "event": "return_to_dock"
+    },
+    "开始定点清扫.wav": {
+      "label": "Limpieza puntual",
+      "event": "spot_clean"
+    },
+    "开始延边清扫.wav": {
+      "label": "Limpieza de bordes",
+      "event": "edge_clean"
+    },
+    "开始快速建图.wav": {
+      "label": "Iniciar mapeo",
+      "event": "start_mapping"
+    },
+    "开始方形清扫.wav": {
+      "label": "Limpieza en cuadrado",
+      "event": "square_clean"
+    },
+    "开始清扫.wav": {
+      "label": "Iniciar limpieza completa",
+      "event": "start_clean"
+    },
+    "开始螺旋清扫.wav": {
+      "label": "Limpieza en espiral",
+      "event": "spiral_clean"
+    },
+    "开始选区清扫.wav": {
+      "label": "Limpieza por habitación",
+      "event": "room_clean"
+    },
+    "开始集尘.wav": {
+      "label": "Vaciado automático",
+      "event": "auto_empty"
+    },
+    "开机.wav": {
+      "label": "Encendiendo",
+      "event": "startup"
+    },
+    "异常升级提示.wav": {
+      "label": "Requisitos para actualizar",
+      "event": "update_requirements"
+    },
+    "恢复出厂设置.wav": {
+      "label": "Restablecimiento de fábrica",
+      "event": "factory_reset"
+    },
+    "我在这里.wav": {
+      "label": "Localizar: estoy aquí",
+      "event": "locate"
+    },
+    "拖布取出.wav": {
+      "label": "Mopa retirada",
+      "event": "mop_removed"
+    },
+    "拖布支架掉落.wav": {
+      "label": "Mopa desprendida",
+      "event": "mop_detached"
+    },
+    "拖布装回.wav": {
+      "label": "Mopa instalada",
+      "event": "mop_installed"
+    },
+    "无法到达.wav": {
+      "label": "Área inaccesible",
+      "event": "unreachable"
+    },
+    "暂停.wav": {
+      "label": "Limpieza en pausa",
+      "event": "pause"
+    },
+    "暂停快速建图.wav": {
+      "label": "Mapeo en pausa",
+      "event": "pause_mapping"
+    },
+    "未装尘袋，请装回尘袋再集尘.wav": {
+      "label": "Falta bolsa de polvo",
+      "event": "dustbag_missing"
+    },
+    "机器定位中.wav": {
+      "label": "Localizando posición",
+      "event": "positioning"
+    },
+    "气泵异常.wav": {
+      "label": "Error de bomba de aire",
+      "event": "air_pump_error"
+    },
+    "水量一档.wav": {
+      "label": "Agua: bajo",
+      "event": "water_low"
+    },
+    "水量三档.wav": {
+      "label": "Agua: alto",
+      "event": "water_high"
+    },
+    "水量二档.wav": {
+      "label": "Agua: normal",
+      "event": "water_normal"
+    },
+    "水量关闭.wav": {
+      "label": "Agua: desactivada",
+      "event": "water_off"
+    },
+    "清扫完成.wav": {
+      "label": "Limpieza terminada",
+      "event": "cleaning_complete"
+    },
+    "滚刷模组异常，请尝试重置系统.wav": {
+      "label": "Error del cepillo principal",
+      "event": "main_brush_error"
+    },
+    "滚刷被缠绕.wav": {
+      "label": "Cepillo principal atascado",
+      "event": "main_brush_jammed"
+    },
+    "滤网被堵塞.wav": {
+      "label": "Error de ventilación",
+      "event": "fan_error_filter_filename"
+    },
+    "热点配网.wav": {
+      "label": "Configurar Wi-Fi",
+      "event": "wifi_setup"
+    },
+    "电量不足.wav": {
+      "label": "Batería baja; volver a la base",
+      "event": "low_battery_return"
+    },
+    "电量低即将关机.wav": {
+      "label": "Batería agotada; apagando",
+      "event": "low_battery_shutdown"
+    },
+    "电量过低.wav": {
+      "label": "Batería insuficiente para continuar",
+      "event": "low_battery_wait"
+    },
+    "省电提示.wav": {
+      "label": "Cargar antes de usar",
+      "event": "charge_before_use"
+    },
+    "碰撞未弹起.wav": {
+      "label": "Parachoques atascado",
+      "event": "bumper_jammed"
+    },
+    "继续快速建图.wav": {
+      "label": "Reanudar mapeo",
+      "event": "resume_mapping"
+    },
+    "继续清扫.wav": {
+      "label": "Reanudar limpieza",
+      "event": "resume_cleaning"
+    },
+    "网络连接中.wav": {
+      "label": "Conectando a la red",
+      "event": "network_connecting"
+    },
+    "网络连接失败.wav": {
+      "label": "Falló la conexión de red",
+      "event": "network_failed"
+    },
+    "联网成功.wav": {
+      "label": "Conexión de red exitosa",
+      "event": "network_connected"
+    },
+    "脱离充电桩后关机.wav": {
+      "label": "Retirar de la base para apagar",
+      "event": "undock_before_shutdown"
+    },
+    "请擦拭悬崖传感器并远离悬崖后启动.wav": {
+      "label": "Sensor anticaída bloqueado",
+      "event": "cliff_sensor_blocked"
+    },
+    "请清除主机周围障碍物.wav": {
+      "label": "Robot atascado",
+      "event": "robot_stuck"
+    },
+    "请装回拖地支架再启动.wav": {
+      "label": "Falta soporte de mopa",
+      "event": "mop_holder_missing"
+    },
+    "轮子被卡住.wav": {
+      "label": "Rueda atascada",
+      "event": "wheel_jammed"
+    },
+    "轮悬空.wav": {
+      "label": "Robot levantado",
+      "event": "robot_lifted"
+    },
+    "边刷模组异常，请尝试重置系统.wav": {
+      "label": "Error del cepillo lateral",
+      "event": "side_brush_error"
+    },
+    "边刷被缠绕.wav": {
+      "label": "Cepillo lateral atascado",
+      "event": "side_brush_jammed"
+    },
+    "重定位失败.wav": {
+      "label": "Nueva área detectada",
+      "event": "new_area"
+    },
+    "重定位失败2.wav": {
+      "label": "Falló el posicionamiento",
+      "event": "positioning_failed"
+    },
+    "重定位成功.wav": {
+      "label": "Posicionamiento completado",
+      "event": "positioning_success"
+    },
+    "陀螺仪初始化失败.wav": {
+      "label": "Error de giroscopio",
+      "event": "gyroscope_init_error"
+    },
+    "陀螺仪通信异常.wav": {
+      "label": "Error de inicialización láser",
+      "event": "laser_init_error_gyro_filename"
+    },
+    "集尘桶电流过大.wav": {
+      "label": "Error del ventilador de la base",
+      "event": "emptying_fan_error"
+    },
+    "雷达被卡住.wav": {
+      "label": "Error del sensor láser",
+      "event": "laser_error"
+    },
+    "雷达被遮挡.wav": {
+      "label": "Sensor láser bloqueado",
+      "event": "laser_blocked"
+    },
+    "音量设置.wav": {
+      "label": "Ajuste de volumen",
+      "event": "volume"
+    }
+  }
+}

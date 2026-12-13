@@ -1,0 +1,576 @@
+{
+  "profile": "gadnic-z1300",
+  "model": "Gadnic Z1300",
+  "reference_firmware": "6.10.23",
+  "directory": "/usr/default",
+  "notice": "Referencias y equivalencias inferidas del nombre; no verificadas con todos los eventos del firmware. Se omiten destinos sin equivalencia.",
+  "sounds": {
+    "am_here.wav": {
+      "label": "Localizar robot: aquí estoy",
+      "ac701_target": "我在这里.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "appoint_cancel.wav": {
+      "label": "Cancelación de limpieza programada",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "appoint_set.wav": {
+      "label": "Configuración de limpieza programada",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "appoint_set_succeed.wav": {
+      "label": "Programación guardada correctamente",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "auto_clean.wav": {
+      "label": "Inicio de limpieza automática",
+      "ac701_target": "开始清扫.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "battery_failure.wav": {
+      "label": "Fallo de batería",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "bump_stuck.wav": {
+      "label": "Parachoques atascado",
+      "ac701_target": "碰撞未弹起.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "camera_failure.wav": {
+      "label": "Fallo de cámara",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "charging.wav": {
+      "label": "Cargando batería",
+      "ac701_target": "充电中.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "clean_done.wav": {
+      "label": "Limpieza terminada",
+      "ac701_target": "清扫完成.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "clear_map.wav": {
+      "label": "Borrado del mapa",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "cliff_trigger.wav": {
+      "label": "Sensor anticaída activado",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "continue_clean.wav": {
+      "label": "Reanudación de limpieza",
+      "ac701_target": "继续清扫.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "destination.wav": {
+      "label": "Destino; posiblemente llegada al punto seleccionado",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "destination_unreachable.wav": {
+      "label": "Destino inaccesible",
+      "ac701_target": "无法到达.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "ding.wav": {
+      "label": "Tono de aviso",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "edge_clean.wav": {
+      "label": "Inicio de limpieza de bordes",
+      "ac701_target": "开始延边清扫.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "factory.wav": {
+      "label": "Aviso de fábrica; puede ser modo de fábrica, no asumir restablecimiento",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "factory_calibration.wav": {
+      "label": "Calibración de fábrica",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_calibration_failed.wav": {
+      "label": "Calibración de fábrica fallida",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_calibration_succeed.wav": {
+      "label": "Calibración de fábrica completada",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_camera_error.wav": {
+      "label": "Prueba de fábrica: error de cámara",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_camera_ok.wav": {
+      "label": "Prueba de fábrica: cámara correcta",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_lidar_error.wav": {
+      "label": "Prueba de fábrica: error de lidar",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_lidar_ok.wav": {
+      "label": "Prueba de fábrica: lidar correcto",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_uart_error.wav": {
+      "label": "Prueba de fábrica: error de comunicación UART",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_uart_ok.wav": {
+      "label": "Prueba de fábrica: comunicación UART correcta",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_wifi_error.wav": {
+      "label": "Prueba de fábrica: error de Wi-Fi",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "factory_wifi_ok.wav": {
+      "label": "Prueba de fábrica: Wi-Fi correcto",
+      "ac701_target": null,
+      "format": {
+        "rate": 16000,
+        "channels": 1,
+        "width": 2
+      }
+    },
+    "fan_failure.wav": {
+      "label": "Fallo del ventilador de aspiración",
+      "ac701_target": "吸尘风机异常，请尝试重置系统.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "go_sleeping.wav": {
+      "label": "Entrada en reposo",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "in_relocation.wav": {
+      "label": "Localización o reposicionamiento en curso",
+      "ac701_target": "机器定位中.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "into_mannual.wav": {
+      "label": "Entrada en modo manual; conservar la grafía mannual del archivo",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "lidar_failure.wav": {
+      "label": "Fallo del sensor lidar",
+      "ac701_target": "雷达被卡住.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "lidar_stuck.wav": {
+      "label": "Sensor lidar bloqueado o atascado",
+      "ac701_target": "雷达被遮挡.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "low_power.wav": {
+      "label": "Batería baja",
+      "ac701_target": "电量不足.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "mop_clean.wav": {
+      "label": "Inicio de trapeado",
+      "ac701_target": "开始单拖.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "move_to_somewhere.wav": {
+      "label": "Solicitud de traslado a otro lugar; contexto pendiente de escuchar",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "no_dust_box.wav": {
+      "label": "Depósito de polvo ausente",
+      "ac701_target": "尘盒未装载.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "no_duster_cloth.wav": {
+      "label": "Mopa o soporte de mopa ausente",
+      "ac701_target": "请装回拖地支架再启动.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "not_found_charger.wav": {
+      "label": "No encuentra la base de carga",
+      "ac701_target": "回充失败.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "out_mannual.wav": {
+      "label": "Salida del modo manual; conservar la grafía mannual del archivo",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "recharge.wav": {
+      "label": "Regreso a la base para recargar",
+      "ac701_target": "开始回充.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "rect_clean.wav": {
+      "label": "Inicio de limpieza rectangular",
+      "ac701_target": "开始方形清扫.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "relocaling.wav": {
+      "label": "Relocalización en curso",
+      "ac701_target": "机器定位中.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "relocalization_failed.wav": {
+      "label": "Relocalización fallida",
+      "ac701_target": "重定位失败2.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "relocalization_succeed.wav": {
+      "label": "Relocalización completada",
+      "ac701_target": "重定位成功.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "roller_failure.wav": {
+      "label": "Fallo del cepillo principal",
+      "ac701_target": "滚刷模组异常，请尝试重置系统.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "room_clean.wav": {
+      "label": "Inicio de limpieza de habitación",
+      "ac701_target": "开始选区清扫.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "side_brush_failure.wav": {
+      "label": "Fallo del cepillo lateral",
+      "ac701_target": "边刷模组异常，请尝试重置系统.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "spot_clean.wav": {
+      "label": "Inicio de limpieza puntual",
+      "ac701_target": "开始定点清扫.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "standby.wav": {
+      "label": "Modo de espera",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "tank_failure.wav": {
+      "label": "Fallo del depósito de agua",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "time_set.wav": {
+      "label": "Configuración de la hora",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "update_failed.wav": {
+      "label": "Actualización fallida",
+      "ac701_target": "固件升级失败.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "update_succeed.wav": {
+      "label": "Actualización completada",
+      "ac701_target": "升级成功系统重启.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "updating.wav": {
+      "label": "Actualización en curso",
+      "ac701_target": "开始升级.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "wake_up.wav": {
+      "label": "Salida del reposo",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "welcome.wav": {
+      "label": "Bienvenida o encendido",
+      "ac701_target": "开机.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "wheel_failure.wav": {
+      "label": "Fallo de rueda",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "wifi_connect.wav": {
+      "label": "Conexión Wi-Fi; pendiente distinguir conectando de conectado",
+      "ac701_target": null,
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "wifi_failed.wav": {
+      "label": "Conexión Wi-Fi fallida",
+      "ac701_target": "网络连接失败.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    },
+    "wifi_set.wav": {
+      "label": "Configuración de Wi-Fi",
+      "ac701_target": "热点配网.wav",
+      "format": {
+        "rate": 11025,
+        "channels": 2,
+        "width": 2
+      }
+    }
+  }
+}
